@@ -48,7 +48,7 @@ def registrar(faixas, texto):
 
 # Explique sua decisão nos três espaços a seguir.
 # 1. Trecho que distingue as duas gravações de “Maré”:
-# As duas gravações de “Maré” se distinguem pois o código e os minutos de uma são diferentes dos da outra: linha 2 {"codigo": "A7", "titulo": "Maré", "minutos": 3, "tocada": False}, linha 5 {"codigo": "D8", "titulo": "Maré", "minutos": 2, "tocada": False},
+# As duas gravações de “Maré” se distinguem pois o código e os minutos de uma são diferentes dos da outra: linha 2 {"codigo": "A7", "titulo": "Maré", "minutos": 3, "tocada": False}, linha 5 {"codigo": "D8", "titulo": "Maré", "minutos": 2, "tocada": False} if faixa['codigo'] == codigo: return faixa
 # 2. Total após o primeiro envio e motivo:
 # O total após o primeiro envio é a soma dos minutos das músicas pendentes, após a remoção do registro de código 'd8', o total vai de 9 para 7, pois agora a música com esse código não está mais marcada como 'pendente', logo, não entra na soma dos minutos_restantes.
 # 3. Se a rádio marcasse a primeira gravação de mesmo título (faixa e conta):
