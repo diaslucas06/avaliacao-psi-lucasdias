@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rádio do intervalo · Programação</title>
+  <style>
+    * {box-sizing: border-box}
+    body {margin: 0; color: #22223e; background: #f3f1ea; font: 1.06rem/1.5 system-ui, sans-serif}
+    main {width: min(92%, 43rem); margin: 6vh auto; padding: clamp(1rem,4vw,2rem);
+          border-radius: 1rem; background: white; border: 1px solid #d9d6cd}
+    header, form {display: flex; align-items: center; flex-wrap: wrap; gap: .8rem}
+    header {justify-content: space-between; margin-bottom: 1.6rem}
+    small {font-weight: 800; color: #993412; letter-spacing: .09em}
+    h1 {font-size: 1.6rem; line-height: 1.2; margin: .25rem 0}
+    .relogio {background: #242046; color: white; border-radius: .65rem; padding: .55rem 1rem}
+    .relogio strong {font: bold 1.55rem ui-monospace, monospace}
+    label {width: 100%; font-weight: 600}
+    input, button {border-radius: .35rem; padding: .55rem .85rem; font: inherit}
+    input {flex: 1; min-width: 5rem; width: 100%; border: 1px solid #747280}
+    button {border: 0; background: #a33611; color: white; font-weight: 600; cursor: pointer}
+    :focus-visible {outline: 3px solid #196498; outline-offset: 3px}
+    [role=status] {padding: .6rem 1rem; background: #fff2d4; color: #51280d}
+    .lista {overflow-x: auto}
+    table {width: 100%; margin-top: 1.3rem; border-collapse: collapse; text-align: left}
+    th,td {padding: .6rem .4rem; border-bottom: 1px solid #dedce2}
+    th {font-size: .94rem}
+    .tocou {color: #076051; background: #f0f9f7}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div><small>RÁDIO DO INTERVALO</small><h1>Programação de hoje</h1></div>
+      <div class="relogio">Tempo restante: <strong id="tempo">{{ minutos }} min</strong></div>
+    </header>
+    <form method="post">
+      <label for="codigo">Código da faixa que acabou de tocar</label>
+      <input type="text" name="codigo" id="codigo" autocomplete="off">
+      <button type="submit">Registrar</button>
+    </form>
+    {% set mensagens = {
+      "pendente": "Registro pendente. Complete a aplicação.",
+      "vazio": "Informe o código.",
+      "inexistente": "Código inexistente.",
+      "repetida": "Já tocou.",
+      "ok": "Registrada."
+    } %}
+    {% if aviso is not none %}
+      <p role="status">{{ mensagens.get(aviso, "Aviso não reconhecido.") }}</p>
+    {% endif %}
+    <div class="lista">
+      <table>
+        <thead><tr><th>Código</th><th>Faixa</th><th>Duração</th><th>Situação</th></tr></thead>
+        <tbody>
+          {% for faixa in faixas %}
+          <tr class="{{ 'tocou' if faixa.tocada else 'aguarda' }}">
+            <td>{{ faixa.codigo }}</td><td>{{ faixa.titulo }}</td>
+            <td>{{ faixa.minutos }} min</td><td>{{ 'Já tocou' if faixa.tocada else 'Pendente' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
